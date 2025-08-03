@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الدرس 2: الجمل الشرطية في C#</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script src="../../js/app.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <h1>الدرس 2: الجمل الشرطية في C#</h1>
+    <nav>
+      <ul>
+        <li><a href="../../index.html">الرئيسية</a></li>
+        <li><a href="../../csharp.html">رجوع لمسار C#</a></li>
+        <li><a href="../../user/progress.html">تقدمك</a></li>
+      </ul>
+    </nav>
+    <div class="theme-toggle">
+      <button onclick="toggleTheme()">تبديل الوضع الليلي</button>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>ما هي الجمل الشرطية؟</h2>
+      <p>الجمل الشرطية تُستخدم لاتخاذ قرارات داخل البرنامج بناءً على شروط معينة.</p>
+
+      <h3>مثال:</h3>
+      <pre>
+int x = 10;
+
+if (x> 5)
+{
+    Console.WriteLine("العدد أكبر من 5");
+}
+else if (x == 5)
+{
+    Console.WriteLine("العدد يساوي 5");
+}
+else
+{
+    Console.WriteLine("العدد أصغر من 5");
+}
+      </pre>
+    </section>
+
+    <section>
+      <h2>جرّب كتابة كودك هنا:</h2>
+      <textarea id="codeArea" rows="6" cols="50">let x = 10;\nif (x> 5) {\n  console.log("العدد أكبر من 5");\n} else {\n  console.log("العدد ليس أكبر من 5");\n}</textarea><br><br>
+      <button onclick="runCode()">تشغيل الكود</button>
+      <h3>النتيجة:</h3>
+      <pre id="outputArea"></pre>
+    </section>
+
+    <section>
+      <h2>اختبار سريع:</h2>
+      <p>ما الناتج إذا كانت قيمة x = 3؟</p>
+      <pre>
+if (x> 5)
+{
+    Console.WriteLine("كبير");
+}
+else
+{
+    Console.WriteLine("صغير");
+}
+      </pre>
+      <form id="quizForm">
+        <label><input type="radio" name="answer" value="a"> كبير</label><br>
+        <label><input type="radio" name="answer" value="b"> صغير</label><br>
+        <label><input type="radio" name="answer" value="c"> لا شيء</label><br><br>
+        <button type="submit">تحقق من الإجابة</button>
+      </form>
+      <p id="quizResult"></p>
+    </section>
+
+    <section>
+      <button onclick="markLessonComplete('lesson2_csharp')">تم إنهاء الدرس</button>
+      <a href="../../csharp.html"><button>العودة إلى قائمة الدروس</button></a>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 جميع الحقوق محفوظة لمنصة تعلم البرمجة</p>
+  </footer>
+
+  <script>
+    function runCode() {
+      const code = document.getElementById("codeArea").value;
+      try {
+        const result = eval(code);
+        document.getElementById("outputArea").textContent = result?? "تم التنفيذ بدون إخراج.";
+} catch (error) {
+        document.getElementById("outputArea").textContent = "خطأ: " + error.message;
+}
+}
+
+    setupQuiz("quizForm", "b", "quizResult");
+  </script>
+
+</body>
+</html>

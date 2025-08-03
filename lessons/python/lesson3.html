@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الدرس 3: الحلقات في بايثون</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script src="../../js/app.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@latest/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@latest/skulpt-stdlib.js"></script>
+</head>
+<body>
+
+  <header>
+    <h1>الدرس 3: الحلقات في بايثون</h1>
+    <nav>
+      <ul>
+        <li><a href="../../index.html">الرئيسية</a></li>
+        <li><a href="../../python.html">رجوع لمسار بايثون</a></li>
+        <li><a href="../../user/progress.html">تقدمك</a></li>
+      </ul>
+    </nav>
+    <div class="theme-toggle">
+      <button onclick="toggleTheme()">🌙 تبديل الوضع الليلي</button>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>ما هي الحلقات؟</h2>
+      <p>الحلقات تُستخدم لتكرار تنفيذ كود معين عدة مرات. في بايثون نستخدم <code>for</code> و<code>while</code>.</p>
+
+      <h3>مثال على حلقة for:</h3>
+      <pre>
+for i in range(5):
+    print(i)
+      </pre>
+
+      <h3>مثال على حلقة while:</h3>
+      <pre>
+x = 0
+while x < 5:
+    print(x)
+    x += 1
+      </pre>
+    </section>
+
+    <section>
+      <h2>جرّب كتابة كود بايثون:</h2>
+      <textarea id="codeArea" rows="6" cols="50">for i in range(3):\n    print("مرحبًا")</textarea><br><br>
+      <button onclick="runCode()">تشغيل الكود</button>
+      <h3>النتيجة:</h3>
+      <pre id="outputArea"></pre>
+    </section>
+
+    <section>
+      <h2>اختبار سريع:</h2>
+      <p>كم مرة سيتم طباعة "مرحبًا" في الكود التالي؟</p>
+      <pre>
+for i in range(3):
+    print("مرحبًا")
+      </pre>
+      <form id="quizForm">
+        <label><input type="radio" name="answer" value="a"> مرة واحدة</label><br>
+        <label><input type="radio" name="answer" value="b"> ثلاث مرات</label><br>
+        <label><input type="radio" name="answer" value="c"> خمس مرات</label><br><br>
+        <button type="submit">تحقق من الإجابة</button>
+      </form>
+      <p id="quizResult"></p>
+    </section>
+
+    <section>
+      <button onclick="markLessonComplete('lesson3')">✅ تم إنهاء الدرس</button>
+      <a href="../../python.html"><button>العودة إلى قائمة الدروس</button></a>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 جميع الحقوق محفوظة لمنصة تعلم البرمجة</p>
+  </footer>
+
+  <script>
+    function outf(text) {
+      document.getElementById("outputArea").textContent += text + "\n";
+}
+
+    function runCode() {
+      const code = document.getElementById("codeArea").value;
+      document.getElementById("outputArea").textContent = "";
+      Sk.configure({ output: outf, read: builtinRead});
+      Sk.misceval.asyncToPromise(() => Sk.importMainWithBody("<stdin>", false, code))
+.catch(err => {
+          document.getElementById("outputArea").textContent = "خطأ: " + err.toString();
+});
+}
+
+    function builtinRead(x) {
+      if (Sk.builtinFiles === undefined || Sk.builtinFiles["files"][x] === undefined)
+        throw "File not found: '" + x + "'";
+      return Sk.builtinFiles["files"][x];
+}
+
+    setupQuiz("quizForm", "b", "quizResult");
+  </script>
+
+</body>
+</html>

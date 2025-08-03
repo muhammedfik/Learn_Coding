@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الدرس 2: الجمل الشرطية في بايثون</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script src="../../js/app.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@latest/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@latest/skulpt-stdlib.js"></script>
+</head>
+<body>
+
+  <header>
+    <h1>الدرس 2: الجمل الشرطية في بايثون</h1>
+    <nav>
+      <ul>
+        <li><a href="../../index.html">الرئيسية</a></li>
+        <li><a href="../../python.html">رجوع لمسار بايثون</a></li>
+        <li><a href="../../user/progress.html">تقدمك</a></li>
+      </ul>
+    </nav>
+    <div class="theme-toggle">
+      <button onclick="toggleTheme()">🌙 تبديل الوضع الليلي</button>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>ما هي الجمل الشرطية؟</h2>
+      <p>الجمل الشرطية تُستخدم لاتخاذ قرارات داخل البرنامج بناءً على شروط معينة.</p>
+
+      <h3>مثال:</h3>
+      <pre>
+x = 10
+
+if x> 5:
+    print("العدد أكبر من 5")
+elif x == 5:
+    print("العدد يساوي 5")
+else:
+    print("العدد أصغر من 5")
+      </pre>
+    </section>
+
+    <section>
+      <h2>جرّب كتابة كود بايثون:</h2>
+      <textarea id="codeArea" rows="6" cols="50">x = 3\nif x> 5:\n    print("كبير")\nelse:\n    print("صغير")</textarea><br><br>
+      <button onclick="runCode()">تشغيل الكود</button>
+      <h3>النتيجة:</h3>
+      <pre id="outputArea"></pre>
+    </section>
+
+    <section>
+      <h2>اختبار سريع:</h2>
+      <p>ما الناتج إذا كانت قيمة x = 3؟</p>
+      <pre>
+if x> 5:
+    print("كبير")
+else:
+    print("صغير")
+      </pre>
+      <form id="quizForm">
+        <label><input type="radio" name="answer" value="a"> كبير</label><br>
+        <label><input type="radio" name="answer" value="b"> صغير</label><br>
+        <label><input type="radio" name="answer" value="c"> لا شيء</label><br><br>
+        <button type="submit">تحقق من الإجابة</button>
+      </form>
+      <p id="quizResult"></p>
+    </section>
+
+    <section>
+      <button onclick="markLessonComplete('lesson2')">✅ تم إنهاء الدرس</button>
+      <a href="../../python.html"><button>العودة إلى قائمة الدروس</button></a>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 جميع الحقوق محفوظة لمنصة تعلم البرمجة</p>
+  </footer>
+
+  <script>
+    function outf(text) {
+      document.getElementById("outputArea").textContent += text + "\n";
+}
+
+    function runCode() {
+      const code = document.getElementById("codeArea").value;
+      document.getElementById("outputArea").textContent = "";
+      Sk.configure({ output: outf, read: builtinRead});
+      Sk.misceval.asyncToPromise(() => Sk.importMainWithBody("<stdin>", false, code))
+.catch(err => {
+          document.getElementById("outputArea").textContent = "خطأ: " + err.toString();
+});
+}
+
+    function builtinRead(x) {
+      if (Sk.builtinFiles === undefined || Sk.builtinFiles["files"][x] === undefined)
+        throw "File not found: '" + x + "'";
+      return Sk.builtinFiles["files"][x];
+}
+
+    setupQuiz("quizForm", "b", "quizResult");
+  </script>
+
+</body>
+</html>

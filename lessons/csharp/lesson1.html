@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الدرس 1: المتغيرات في C#</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script src="../../js/app.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <h1>الدرس 1: المتغيرات في C#</h1>
+    <nav>
+      <ul>
+        <li><a href="../../index.html">الرئيسية</a></li>
+        <li><a href="../../csharp.html">رجوع لمسار C#</a></li>
+        <li><a href="../../user/progress.html">تقدمك</a></li>
+      </ul>
+    </nav>
+    <div class="theme-toggle">
+      <button onclick="toggleTheme()">تبديل الوضع الليلي</button>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>ما هي المتغيرات؟</h2>
+      <p>المتغير هو مكان لتخزين البيانات داخل البرنامج. في C# يجب تحديد نوع البيانات عند تعريف المتغير.</p>
+
+      <h3>مثال:</h3>
+      <pre>
+int age = 25;
+string name = "أحمد";
+      </pre>
+    </section>
+
+    <section>
+      <h2>جرّب كتابة كودك هنا:</h2>
+      <textarea id="codeArea" rows="6" cols="50">let age = 25;\nlet name = "أحمد";\nconsole.log(name + " عمره " + age);</textarea><br><br>
+      <button onclick="runCode()">تشغيل الكود</button>
+      <h3>النتيجة:</h3>
+      <pre id="outputArea"></pre>
+    </section>
+
+    <section>
+      <h2>اختبار سريع:</h2>
+      <p>ما نوع البيانات المناسب لتخزين الاسم؟</p>
+      <form id="quizForm">
+        <label><input type="radio" name="answer" value="a"> int</label><br>
+        <label><input type="radio" name="answer" value="b"> string</label><br>
+        <label><input type="radio" name="answer" value="c"> bool</label><br><br>
+        <button type="submit">تحقق من الإجابة</button>
+      </form>
+      <p id="quizResult"></p>
+    </section>
+
+    <section>
+      <button onclick="markLessonComplete('lesson1_csharp')">تم إنهاء الدرس</button>
+      <a href="../../csharp.html"><button>العودة إلى قائمة الدروس</button></a>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 جميع الحقوق محفوظة لمنصة تعلم البرمجة</p>
+  </footer>
+
+  <script>
+    function runCode() {
+      const code = document.getElementById("codeArea").value;
+      try {
+        const result = eval(code);
+        document.getElementById("outputArea").textContent = result?? "تم التنفيذ بدون إخراج.";
+} catch (error) {
+        document.getElementById("outputArea").textContent = "خطأ: " + error.message;
+}
+}
+
+    setupQuiz("quizForm", "b", "quizResult");
+  </script>
+
+</body>
+</html>
